@@ -4,7 +4,7 @@ from decimal import Decimal
 
 import pytest
 
-from av_order_book_visualizer.boundary import digest, execute
+from order_book_visualizer.boundary import digest, execute
 
 
 def calculate(sample, policy):

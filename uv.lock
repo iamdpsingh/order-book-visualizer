@@ -12,7 +12,7 @@ wheels = [
 ]
 
 [[package]]
-name = "arthaventure-order-book-visualizer"
+name = "order-book-visualizer"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
