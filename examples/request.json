@@ -1,0 +1,139 @@
+{
+  "schema_version": "mdp-request-v1",
+  "dataset_id": "synthetic-v1",
+  "as_of": "2026-12-01T00:00:00Z",
+  "knowledge_mode": "SYSTEM_KNOWN",
+  "records": [
+    {
+      "source_id": "synthetic-1",
+      "published_at": "2026-01-01T12:00:00Z",
+      "captured_at": "2026-01-01T12:00:00Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "395f6ee6f40d2ba7a517b508489375d70259f3bb5abde5b6a80ae20ed14e678b",
+      "payload": {
+        "kind": "snapshot",
+        "venue": "SYNTHETIC",
+        "instrument": "SYNTHETIC",
+        "event_at": "2026-01-01T12:00:00Z",
+        "first_sequence": 500,
+        "last_sequence": 500,
+        "bids": [
+          {
+            "price": "100",
+            "quantity": "4"
+          }
+        ],
+        "asks": [
+          {
+            "price": "102",
+            "quantity": "5"
+          }
+        ]
+      }
+    },
+    {
+      "source_id": "synthetic-2",
+      "published_at": "2026-01-01T12:00:01Z",
+      "captured_at": "2026-01-01T12:00:01Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "ccbe7895b52485617d420a0460e82497183220fb049e9ff8826dfc2b2be2e3f2",
+      "payload": {
+        "kind": "delta",
+        "venue": "SYNTHETIC",
+        "instrument": "SYNTHETIC",
+        "event_at": "2026-01-01T12:00:01Z",
+        "first_sequence": 501,
+        "last_sequence": 501,
+        "bids": [
+          {
+            "price": "100",
+            "quantity": "7"
+          }
+        ],
+        "asks": []
+      }
+    },
+    {
+      "source_id": "synthetic-3",
+      "published_at": "2026-01-01T12:00:02Z",
+      "captured_at": "2026-01-01T12:00:02Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "cac5c9832c6094be66f60387b066085e17d99ea7553b0485ae65d8a914c455a7",
+      "payload": {
+        "kind": "delta",
+        "venue": "SYNTHETIC",
+        "instrument": "SYNTHETIC",
+        "event_at": "2026-01-01T12:00:02Z",
+        "first_sequence": 502,
+        "last_sequence": 502,
+        "bids": [
+          {
+            "price": "100",
+            "quantity": "0"
+          }
+        ],
+        "asks": []
+      }
+    },
+    {
+      "source_id": "synthetic-4",
+      "published_at": "2026-01-01T12:00:03Z",
+      "captured_at": "2026-01-01T12:00:03Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "783ef8cb09a335920b0532f68451dd6d10899bb1d57a373ee2190d548e241147",
+      "payload": {
+        "kind": "delta",
+        "venue": "SYNTHETIC",
+        "instrument": "SYNTHETIC",
+        "event_at": "2026-01-01T12:00:03Z",
+        "first_sequence": 506,
+        "last_sequence": 506,
+        "bids": [
+          {
+            "price": "100",
+            "quantity": "8"
+          }
+        ],
+        "asks": []
+      }
+    },
+    {
+      "source_id": "synthetic-5",
+      "published_at": "2026-01-01T12:00:04Z",
+      "captured_at": "2026-01-01T12:00:04Z",
+      "rights": "synthetic",
+      "archived_publication_proven": false,
+      "payload_sha256": "6f4e7fa4ce82f2794071ca4054bac9d45c54992b0d28cbed76c0485e5cfc309b",
+      "payload": {
+        "kind": "snapshot",
+        "venue": "SYNTHETIC",
+        "instrument": "SYNTHETIC",
+        "event_at": "2026-01-01T12:00:04Z",
+        "first_sequence": 506,
+        "last_sequence": 506,
+        "bids": [
+          {
+            "price": "100",
+            "quantity": "2"
+          }
+        ],
+        "asks": [
+          {
+            "price": "102",
+            "quantity": "5"
+          }
+        ]
+      }
+    }
+  ],
+  "options": {
+    "tick_size": "0.01",
+    "lot_size": "1",
+    "bin_width": "1",
+    "max_frames": 100
+  }
+}

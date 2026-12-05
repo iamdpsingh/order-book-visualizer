@@ -1,0 +1,94 @@
+{
+  "$defs": {
+    "Level": {
+      "additionalProperties": false,
+      "properties": {
+        "price": {
+          "gt": 0,
+          "title": "Price",
+          "type": "string"
+        },
+        "quantity": {
+          "ge": 0,
+          "title": "Quantity",
+          "type": "string"
+        }
+      },
+      "required": [
+        "price",
+        "quantity"
+      ],
+      "title": "Level",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": [
+        "snapshot",
+        "delta"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "venue": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Venue",
+      "type": "string"
+    },
+    "instrument": {
+      "maxLength": 120,
+      "minLength": 1,
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/-]*$",
+      "title": "Instrument",
+      "type": "string"
+    },
+    "event_at": {
+      "title": "Event At",
+      "type": "string"
+    },
+    "first_sequence": {
+      "maximum": 1000000000000000000,
+      "minimum": 0,
+      "title": "First Sequence",
+      "type": "integer"
+    },
+    "last_sequence": {
+      "maximum": 1000000000000000000,
+      "minimum": 0,
+      "title": "Last Sequence",
+      "type": "integer"
+    },
+    "bids": {
+      "items": {
+        "$ref": "#/$defs/Level"
+      },
+      "maxItems": 1000,
+      "title": "Bids",
+      "type": "array"
+    },
+    "asks": {
+      "items": {
+        "$ref": "#/$defs/Level"
+      },
+      "maxItems": 1000,
+      "title": "Asks",
+      "type": "array"
+    }
+  },
+  "required": [
+    "kind",
+    "venue",
+    "instrument",
+    "event_at",
+    "first_sequence",
+    "last_sequence",
+    "bids",
+    "asks"
+  ],
+  "title": "BookEvent",
+  "type": "object"
+}

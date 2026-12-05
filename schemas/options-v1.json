@@ -1,0 +1,34 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "tick_size": {
+      "gt": 0,
+      "title": "Tick Size",
+      "type": "string"
+    },
+    "lot_size": {
+      "gt": 0,
+      "title": "Lot Size",
+      "type": "string"
+    },
+    "bin_width": {
+      "gt": 0,
+      "title": "Bin Width",
+      "type": "string"
+    },
+    "max_frames": {
+      "default": 100,
+      "maximum": 200,
+      "minimum": 1,
+      "title": "Max Frames",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "tick_size",
+    "lot_size",
+    "bin_width"
+  ],
+  "title": "Options",
+  "type": "object"
+}
