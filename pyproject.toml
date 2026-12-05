@@ -19,6 +19,7 @@ LinkedIn = "https://in.linkedin.com/in/dhruvpratapsingh30"
 Portfolio = "https://iamdpsingh.vercel.app/"
 
 [project.scripts]
+order-book-visualizer-workspace = "order_book_visualizer.workspace:main"
 order-book-visualizer = "order_book_visualizer.boundary:main"
 
 [dependency-groups]
