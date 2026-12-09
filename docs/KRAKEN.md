@@ -11,3 +11,7 @@ The [Depth endpoint](https://docs.kraken.com/api-reference/market-data/get-order
 The client makes one HTTPS request with an eight-second socket timeout and a 512,000-byte limit. Do not poll in a loop. Respect [rate limits](https://support.kraken.com/articles/206548367-what-are-the-api-rate-limits-). On failure, check connectivity, clock, limits and output path before retrying. An interrupted write may leave a partial file. Discard it. No stale fallback is displayed.
 
 Run `uv run --locked pytest tests/test_kraken.py` for synthetic malformed, crossed, duplicate, future, HTTP and file failure checks. Streaming recovery and checksum verification remain separate work.
+
+## Replay without a network
+
+Run `uv run --locked python -m order_book_visualizer.kraken --personal-research --replay ~/.kraken-depth-001.json` to inspect a saved observation. The command rebuilds levels and spread from the raw response and compares the entire receipt, including its SHA-256. An incomplete, future or inconsistent receipt fails. Replay opens no network connection and labels the display as a saved observation. The receipt is unsigned, so the consistency check cannot authenticate the provider or original receipt time. Keep the file private.
