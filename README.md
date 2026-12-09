@@ -60,3 +60,7 @@ The repository, installable distribution, CLI and Python module use neutral name
 ## Durable private runs
 
 Formal platform component **91**; alias MDP-08. [Workspace guide](docs/WORKSPACE.md) covers private run history, actor-bound idempotency, integrity verification, retention/purge and signed backup/restore. [Current acceptance and remaining work](docs/FINTECH_ACCEPTANCE.md) distinguishes passing local checks from full-product qualification.
+
+## Optional public spot data
+
+[Display Kraken depth and save a private receipt](docs/KRAKEN.md) with the opt-in terminal viewer.
