@@ -83,3 +83,27 @@ def test_bound_before_network():
         with pytest.raises(ValueError):
             k.capture("BTC/USD", 501)
         client.assert_not_called()
+
+
+def test_replay_is_offline_and_revalidates_every_field(tmp_path, monkeypatch, capsys):
+    view = k.snapshot(json.dumps(response()).encode(), "BTC/USD", 2, NOW)
+    path = tmp_path / "receipt.json"
+    path.write_text(k.canonical(view))
+    monkeypatch.setattr(sys, "argv", ["depth", "--personal-research", "--replay", str(path)])
+    with patch.object(k, "HTTPSConnection") as live:
+        assert k.main() == 0
+        assert "Saved observation" in capsys.readouterr().out
+        live.assert_not_called()
+    for field, bad in [
+        ("count", True),
+        ("sha256", "0" * 64),
+        ("spread", "99"),
+        ("venue_sequence", 42),
+        ("raw_utf8", json.dumps(response()) + " "),
+        ("received_at", "2126-01-01T00:00:00Z"),
+    ]:
+        stored = json.loads(k.canonical(view))
+        stored[field] = bad
+        path.write_text(json.dumps(stored))
+        with pytest.raises(ValueError):
+            k.replay(path, now=NOW)

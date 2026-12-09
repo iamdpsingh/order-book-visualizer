@@ -11,7 +11,7 @@ from decimal import Context, localcontext
 from http.client import HTTPException, HTTPSConnection
 from pathlib import Path
 
-from .boundary import canonical
+from .boundary import MAX_BYTES, canonical, read_json, utc
 from .engine import Level
 
 LIMIT = 512_000
@@ -112,22 +112,48 @@ def capture(pair, count):
         client.close()
 
 
+def replay(path, *, now=None):
+    """Rebuild the display from raw recorded bytes, then check the whole receipt."""
+    stored = read_json(str(path))
+    if not isinstance(stored, dict) or stored.get("schema") != "kraken-depth-v1":
+        raise ValueError("Invalid snapshot receipt")
+    pair, count = stored.get("pair"), stored.get("count")
+    raw = stored.get("raw_utf8")
+    if pair not in ("BTC/USD", "ETH/USD") or type(count) is not int or not isinstance(raw, str):
+        raise ValueError("Invalid receipt metadata")
+    received = utc(stored.get("received_at"))
+    if received > (now or datetime.now(UTC)):
+        raise ValueError("Snapshot receipt is in the future")
+    view = snapshot(raw.encode(), pair, count, received)
+    if canonical(view) != canonical(stored):
+        raise ValueError("Snapshot receipt differs from reconstructed contents")
+    return view
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--pair", choices=["BTC/USD", "ETH/USD"], default="BTC/USD")
-    parser.add_argument("--count", type=int, default=10)
+    parser.add_argument("--pair", choices=["BTC/USD", "ETH/USD"], default=None)
+    parser.add_argument("--count", type=int)
     parser.add_argument("--personal-research", action="store_true", required=True)
     parser.add_argument("--save", type=Path)
+    parser.add_argument("--replay", type=Path)
     args = parser.parse_args()
     try:
-        view = capture(args.pair, args.count)
+        if args.replay:
+            if args.save or args.count is not None or args.pair is not None:
+                parser.error("--replay cannot be combined with --save, --count or --pair")
+            print("Saved observation\n" + render(replay(args.replay)))
+            return 0
+        view = capture(args.pair or "BTC/USD", 10 if args.count is None else args.count)
         if args.save:
+            encoded = (canonical(view) + "\n").encode()
+            if len(encoded) > MAX_BYTES:
+                raise ValueError("Receipt exceeds replay byte limit")
             with os.fdopen(
                 os.open(args.save, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600),
-                "w",
-                encoding="utf-8",
+                "wb",
             ) as stream:
-                stream.write(canonical(view) + "\n")
+                stream.write(encoded)
         print(render(view))
     except (ValueError, OSError, HTTPException, RecursionError):
         print(
